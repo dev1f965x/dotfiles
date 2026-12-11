@@ -115,3 +115,30 @@ eval "$(starship init zsh)"
 alias bat='batcat'
 alias ll='eza -la --icons --git'
 alias lt='eza --tree --level=2 --icons'
+
+# --- Java ---
+# jvc [버전] [파일...]  예: jvc / jvc Foo.java / jvc 11 / jvc 17 Foo.java
+jvc() {
+  local -a opts=(-encoding UTF-8)
+  if [[ "$1" == <-> ]]; then
+    opts+=(--release "$1")
+    shift
+  fi
+  javac "${opts[@]}" "${@:-Main.java}"
+}
+
+# jvr [클래스] [입력파일]  예: jvr / jvr Foo / jvr Foo data.txt
+jvr() {
+  local cls="${1:-Main}" in="${2:-input.txt}"
+  if [[ -f "$in" ]]; then
+    java "$cls" < "$in"
+  else
+    java "$cls"
+  fi
+}
+
+# LTS별 컴파일 (기본 JDK 25에서 --release로 검사)
+alias jvc8='jvc 8' jvc11='jvc 11' jvc17='jvc 17' jvc21='jvc 21' jvc25='jvc 25'
+
+# 백준: Java 11로 컴파일 → 실행
+alias boj='jvc 11 && jvr'
