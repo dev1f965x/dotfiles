@@ -142,3 +142,10 @@ alias jvc8='jvc 8' jvc11='jvc 11' jvc17='jvc 17' jvc21='jvc 21' jvc25='jvc 25'
 
 # 백준: Java 11로 컴파일 → 실행
 alias boj='jvc 11 && jvr'
+
+# jvcp 파일.java  → 클래스 이름을 Main으로 바꿔서 클립보드로 (백준 제출용)
+jvcp() {
+  local f="${1:?사용법: jvcp 파일.java}"
+  local cls="${f:t:r}"
+  sed "s/\bclass $cls\b/class Main/" "$f" | clip.exe
+}
