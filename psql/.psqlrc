@@ -1,0 +1,16 @@
+\set QUIET 1
+
+-- 짧은 결과는 바로 출력, 긴 결과만 less로. 넓은 표는 줄바꿈 대신 좌우 스크롤
+\setenv PAGER 'less -FRXS'
+-- 열이 많아 화면보다 넓으면 세로(레코드별) 표시
+\x auto
+-- NULL과 빈 문자열('')을 구분해서 보이기
+\pset null '∅'
+-- 쿼리마다 실행 시간 표시
+\timing on
+-- 트랜잭션 안에서 오타로 에러가 나도 트랜잭션 전체가 깨지지 않게
+\set ON_ERROR_ROLLBACK interactive
+-- Tab 자동완성 시 키워드를 대문자로
+\set COMP_KEYWORD_CASE upper
+
+\set QUIET 0
