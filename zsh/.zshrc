@@ -75,6 +75,9 @@ ZSH_THEME=""
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
+# Catppuccin theme for zsh-syntax-highlighting (must load before the plugin)
+source ~/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -107,6 +110,7 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 #
 # --- 도구 연결 ---
+source ~/.zsh/catppuccin-fzf-mocha.sh
 source <(fzf --zsh)
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
