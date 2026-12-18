@@ -17,11 +17,12 @@ Personal configuration for WSL (Ubuntu), managed with [GNU Stow](https://www.gnu
 | `btop`         | `~/.config/btop/themes/`                                      |
 | `lazygit`      | `~/.config/lazygit/config.yml`                                |
 | `fastfetch`    | `~/.config/fastfetch/config.jsonc`                            |
+| `tmux`         | `~/.config/tmux/tmux.conf`                                    |
 
 ## Requirements
 
 ```sh
-sudo apt install zsh stow fzf zoxide bat eza git-delta btop lazygit fastfetch
+sudo apt install zsh stow fzf zoxide bat eza git-delta btop lazygit fastfetch tmux
 ```
 
 Also: [Oh My Zsh](https://ohmyz.sh/) with `zsh-autosuggestions` and `zsh-syntax-highlighting`, [Starship](https://starship.rs/), and a [Nerd Font](https://www.nerdfonts.com/) in the terminal.
@@ -32,11 +33,14 @@ Also: [Oh My Zsh](https://ohmyz.sh/) with `zsh-autosuggestions` and `zsh-syntax-
 git clone https://github.com/dev1f965x/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 stow zsh starship git editorconfig psql cph bat eza fastfetch
-stow --no-folding btop lazygit
+stow --no-folding btop lazygit tmux
+git clone -b v2.3.2 https://github.com/catppuccin/tmux.git ~/.config/tmux/plugins/catppuccin/tmux
+git clone https://github.com/tmux-plugins/tmux-cpu ~/.config/tmux/plugins/tmux-plugins/tmux-cpu
+git clone https://github.com/tmux-plugins/tmux-battery ~/.config/tmux/plugins/tmux-plugins/tmux-battery
 batcat cache --build
 ```
 
-`btop` and `lazygit` write their own state files into these directories, so they are stowed without folding.
+`btop`, `lazygit`, and `tmux` keep their own state or plugins in these directories, so they are stowed without folding.
 
 ## Windows
 
