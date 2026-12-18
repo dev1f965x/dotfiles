@@ -1,25 +1,41 @@
 # dotfiles
 
-Personal configuration for WSL (Ubuntu), managed with [GNU Stow](https://www.gnu.org/software/stow/).
+Personal configuration for WSL (Ubuntu), managed with [GNU Stow](https://www.gnu.org/software/stow/). Themed with [Catppuccin](https://catppuccin.com/) Mocha.
 
 ## Packages
 
-| Package        | Target                                  |
-| -------------- | --------------------------------------- |
-| `zsh`          | `~/.zshrc`                              |
-| `starship`     | `~/.config/starship.toml`               |
-| `git`          | `~/.gitconfig`, `~/.config/git/ignore`  |
-| `editorconfig` | `~/.editorconfig`                       |
-| `psql`         | `~/.psqlrc`                             |
-| `cph`          | `~/.config/cph/`                        |
+| Package        | Target                                                        |
+| -------------- | ------------------------------------------------------------- |
+| `zsh`          | `~/.zshrc`, `~/.zsh/`                                         |
+| `starship`     | `~/.config/starship.toml`                                     |
+| `git`          | `~/.gitconfig`, `~/.config/git/`                              |
+| `editorconfig` | `~/.editorconfig`                                             |
+| `psql`         | `~/.psqlrc`                                                   |
+| `cph`          | `~/.config/cph/`                                              |
+| `bat`          | `~/.config/bat/`                                              |
+| `eza`          | `~/.config/eza/`                                              |
+| `btop`         | `~/.config/btop/themes/`                                      |
+| `lazygit`      | `~/.config/lazygit/config.yml`                                |
+
+## Requirements
+
+```sh
+sudo apt install zsh stow fzf zoxide bat eza git-delta btop lazygit fastfetch
+```
+
+Also: [Oh My Zsh](https://ohmyz.sh/) with `zsh-autosuggestions` and `zsh-syntax-highlighting`, [Starship](https://starship.rs/), and a [Nerd Font](https://www.nerdfonts.com/) in the terminal.
 
 ## Install
 
 ```sh
 git clone https://github.com/dev1f965x/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow zsh starship git editorconfig psql cph
+stow zsh starship git editorconfig psql cph bat eza
+stow --no-folding btop lazygit
+batcat cache --build
 ```
+
+`btop` and `lazygit` write their own state files into these directories, so they are stowed without folding.
 
 ## Windows
 
