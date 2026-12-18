@@ -16,6 +16,7 @@ Personal configuration for WSL (Ubuntu), managed with [GNU Stow](https://www.gnu
 | `eza`          | `~/.config/eza/`                                              |
 | `btop`         | `~/.config/btop/themes/`                                      |
 | `lazygit`      | `~/.config/lazygit/config.yml`                                |
+| `fastfetch`    | `~/.config/fastfetch/config.jsonc`                            |
 
 ## Requirements
 
@@ -30,7 +31,7 @@ Also: [Oh My Zsh](https://ohmyz.sh/) with `zsh-autosuggestions` and `zsh-syntax-
 ```sh
 git clone https://github.com/dev1f965x/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow zsh starship git editorconfig psql cph bat eza
+stow zsh starship git editorconfig psql cph bat eza fastfetch
 stow --no-folding btop lazygit
 batcat cache --build
 ```
