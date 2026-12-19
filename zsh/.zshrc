@@ -73,7 +73,10 @@ ZSH_THEME=""
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(git ssh-agent zsh-autosuggestions zsh-syntax-highlighting)
+
+# Ask for the SSH key passphrase on first use, then keep the key in the agent
+zstyle :omz:plugins:ssh-agent lazy yes
 
 # Catppuccin theme for zsh-syntax-highlighting (must load before the plugin)
 source ~/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh
