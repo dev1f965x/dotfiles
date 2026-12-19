@@ -51,4 +51,5 @@ git config --global user.name "Cocos Nucifera"
 git config --global user.email "315394198+dev1f965x@users.noreply.github.com"
 git config --global init.defaultBranch main
 git config --global core.autocrlf false
+git config --global core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"
 ```
